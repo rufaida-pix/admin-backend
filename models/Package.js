@@ -9,8 +9,9 @@ const packageSchema = new mongoose.Schema(
     price: { type: Number,required: [true, 'Price is required'], },
     duration: {type: Number,  required: [true, 'Duration is required'],},
     category: { type: String,trim: true, },
-    images: { type: [String], default: [], },
+    image: { type: [String], default: [], },
     rating: { type: Number,  default: 0, min: 0, max: 5,},
+    availability: { type: Boolean, default: true },
   },
   {
     timestamps: true,

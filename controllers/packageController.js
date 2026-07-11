@@ -1,7 +1,7 @@
 const Package = require('../models/Package');
 const createPackage = async (req, res) => {
   try {
-    const { title, description, location, route, price, duration, category, images } = req.body;
+    const { title, description, location, route, price, duration, category, image, availability } = req.body;
 
     
     if (!title || !description || !location || !price || !duration) {
@@ -16,7 +16,8 @@ const createPackage = async (req, res) => {
       price,
       duration,
       category,
-      images,
+      image,
+      availability,
     });
 
     res.status(201).json(newPackage);
@@ -99,7 +100,7 @@ const updatePackage = async (req, res) => {
       return res.status(404).json({ message: 'Package not found' });
     }
 
-    const { title, description, location, route, price, duration, category, images, rating } = req.body;
+    const { title, description, location, route, price, duration, category, image, rating, availability } = req.body;
 
     
     pkg.title = title ?? pkg.title;
@@ -109,8 +110,9 @@ const updatePackage = async (req, res) => {
     pkg.price = price ?? pkg.price;
     pkg.duration = duration ?? pkg.duration;
     pkg.category = category ?? pkg.category;
-    pkg.images = images ?? pkg.images;
+    pkg.image = image ?? pkg.image;
     pkg.rating = rating ?? pkg.rating;
+    pkg.availability = availability ?? pkg.availability;
 
     const updatedPackage = await pkg.save();
 

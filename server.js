@@ -13,7 +13,7 @@ const adminRoutes = require('./routes/adminRoutes');
 
 
 
-console.log('=== SERVER.JS STARTED ===');
+console.log('SERVER.JS STARTED');
 connectDB();
 
 const app = express();

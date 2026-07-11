@@ -15,6 +15,10 @@ const createBooking = async (req, res) => {
       return res.status(404).json({ message: 'Package not found' });
     }
 
+    if (!pkg.availability) {
+      return res.status(400).json({ message: 'This package is currently not available for booking' });
+    }
+
     const booking = await Booking.create({
       userId: req.user._id,
       packageId,
@@ -33,7 +37,7 @@ const createBooking = async (req, res) => {
 const getMyBookings = async (req, res) => {
   try {
     const bookings = await Booking.find({ userId: req.user._id })
-      .populate('packageId', 'title location price images duration')
+      .populate('packageId', 'title location price image duration')
       .sort({ createdAt: -1 });
 
     res.status(200).json(bookings);
